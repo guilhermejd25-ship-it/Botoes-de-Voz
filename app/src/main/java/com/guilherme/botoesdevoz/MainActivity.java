@@ -49,6 +49,7 @@ public class MainActivity extends Activity {
         addVoiceButton(root, "Joyce Almeida", "Joyce Almeida", Color.rgb(0, 145, 125));
         addVoiceButton(root, "Valentina Almeida", "Valentina Almeida", Color.rgb(210, 85, 130));
         addVoiceButton(root, "Valentina quatro olhos", "Valentina quatro olhos", Color.rgb(230, 135, 45));
+        addVoiceButton(root, "valentina é burra", "valentina é burra", Color.rgb(190, 65, 65));
 
         setContentView(root);
 
