@@ -3,6 +3,7 @@ package com.guilherme.botoesdevoz;
 import android.app.Activity;
 import android.os.Bundle;
 import android.speech.tts.TextToSpeech;
+import android.speech.tts.Voice;
 import android.view.Gravity;
 import android.view.ViewGroup;
 import android.widget.Button;
@@ -11,6 +12,7 @@ import android.widget.TextView;
 import android.graphics.Color;
 import android.graphics.Typeface;
 import java.util.Locale;
+import java.util.Set;
 
 public class MainActivity extends Activity {
     private TextToSpeech tts;
@@ -59,6 +61,27 @@ public class MainActivity extends Activity {
                 ready = result != TextToSpeech.LANG_MISSING_DATA &&
                         result != TextToSpeech.LANG_NOT_SUPPORTED;
                 tts.setSpeechRate(0.92f);
+                tts.setPitch(0.88f);
+
+                // Prefere uma voz masculina em português do Brasil, se instalada.
+                if (ready) {
+                    Set<Voice> voices = tts.getVoices();
+                    if (voices != null) {
+                        for (Voice voice : voices) {
+                            String voiceName = voice.getName().toLowerCase(Locale.ROOT);
+                            Locale voiceLocale = voice.getLocale();
+                            if (voiceLocale != null &&
+                                    "pt".equals(voiceLocale.getLanguage()) &&
+                                    "BR".equals(voiceLocale.getCountry()) &&
+                                    (voiceName.contains("male") ||
+                                     voiceName.contains("masculino") ||
+                                     voiceName.contains("homem"))) {
+                                tts.setVoice(voice);
+                                break;
+                            }
+                        }
+                    }
+                }
             }
         });
     }
